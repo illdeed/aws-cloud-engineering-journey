@@ -1,10 +1,10 @@
-# Lab 01: AWS IAM User and Role Management
+# Lab 02: AWS IAM User and Role Management
 
-**Status:** In Progress
+**Status:** Completed — Configuration
 
 ## 1. Objective
 
-Understand how AWS Identity and Access Management (IAM) controls access to AWS resources.
+Learn how AWS Identity and Access Management controls access to AWS resources through users, groups, roles, and policies.
 
 ## 2. AWS Services Used
 
@@ -12,53 +12,89 @@ Understand how AWS Identity and Access Management (IAM) controls access to AWS r
 - IAM Users
 - IAM Groups
 - IAM Roles
-- IAM Policies
+- AWS Managed Policies
+- AWS Security Token Service (STS)
 
-## 3. Lab Tasks
+## 3. Implementation
 
-- [ ] Review the IAM dashboard.
-- [ ] Configure MFA for the root account.
-- [ ] Create an IAM user.
-- [ ] Create an IAM group.
-- [ ] Attach an AWS managed policy.
-- [ ] Create an IAM role.
-- [ ] Review permissions and least-privilege access.
-- [ ] Verify access configurations.
+### Step 1: Create IAM User
 
-## 4. Implementation
+Created an IAM user named `cloud-lab-user`.
 
-### Step 1: IAM Dashboard
+Attached the AWS managed policy:
 
-Review the IAM dashboard and identify existing IAM resources.
+`IAMReadOnlyAccess`
 
-### Step 2: User Management
+This policy provides read-only access to IAM resources.
 
-Document the creation and configuration of an IAM user.
+### Step 2: Create IAM Group
 
-### Step 3: Group Management
+Created an IAM group named:
 
-Create a group and assign appropriate permissions.
+`CloudEngineering-Lab`
 
-### Step 4: Role Management
+Added `cloud-lab-user` to the group.
 
-Create an IAM role and examine its trust policy.
+### Step 3: Create IAM Role
 
-### Step 5: Security
+Created an IAM role named:
 
-Review MFA, least privilege, and permission boundaries.
+`EC2-S3-ReadOnly-LabRole`
 
-## 5. Screenshots
+Configured EC2 as the trusted entity.
 
-Screenshots documenting each implementation step will be added here.
+### Step 4: Attach Permissions
+
+Attached the AWS managed policy:
+
+`AmazonS3ReadOnlyAccess`
+
+This allows an entity assuming the role to perform permitted read-only S3 operations.
+
+### Step 5: Configure Trust Relationship
+
+Verified the trust policy:
+
+- Trusted service: `ec2.amazonaws.com`
+- Action: `sts:AssumeRole`
+- Maximum session duration: 1 hour
+
+## 4. Security Concepts Learned
+
+- Identity and access management
+- Least-privilege access
+- IAM policy attachment
+- Role-based access management
+- Trust relationships
+- Temporary AWS credentials
+
+## 5. Results
+
+Successfully created:
+
+- 1 IAM user
+- 1 IAM group
+- 1 custom IAM role
+- IAM read-only permissions
+- S3 read-only role permissions
+- EC2 trust relationship
+
+No EC2 runtime assumption or S3 access test was performed.
 
 ## 6. Challenges and Troubleshooting
 
-_To be completed during implementation._
+Reviewed the distinction between IAM users, groups, roles, and policies.
+
+Verified the role's trust relationship and attached permissions through the AWS Management Console.
 
 ## 7. Key Takeaways
 
-_To be completed after the lab._
+IAM provides centralized access control for AWS environments.
+
+IAM users represent identities, groups simplify permission management, policies define permissions, and roles provide temporary credentials to trusted entities.
 
 ## 8. Resources
 
 - https://docs.aws.amazon.com/iam/
+- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+- https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
