@@ -35,4 +35,4 @@ Develop practical cloud engineering skills through hands-on implementation, tech
 
 ## Author
 
-AWS Cloud Engineering Learning Portfolio
+Yikariel Richardson | Computer Science B.S. 
