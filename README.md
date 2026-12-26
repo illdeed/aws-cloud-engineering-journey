@@ -18,8 +18,8 @@ This repository documents my practical experience building, configuring, and tro
 
 | Lab | Project | Status |
 |---|---|---|
-| 01 | IAM User & Role Management | Not Started |
-| 02 | EC2 Linux Instance Deployment | Not Started |
+| 01 | IAM User & Role Management | Finished |
+| 02 | EC2 Linux Instance Deployment | In Progress |
 | 03 | Amazon S3 Storage | Finished |
 | 04 | Custom VPC Architecture | Not Started |
 | 05 | CloudWatch Monitoring | Not Started |
